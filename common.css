@@ -1,6 +1,5 @@
 /* =====================================================
    common.css — استایل مشترک همه صفحات
-   (هدر، منوی کشویی، تم، فوتر، متغیرهای رنگ)
    ===================================================== */
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -38,47 +37,75 @@ body.night{
 
 /* ============ هدر ============ */
 .topbar{
-  position:sticky;top:0;z-index:900;
+  position:sticky;
+  top:0;
+  z-index:900;
   background:var(--surface);
   border-bottom:1px solid var(--line);
 }
 .topbar-row{
-  max-width:1180px;margin:0 auto;padding:.75rem 1.25rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  max-width:1180px;
+  margin:0 auto;
+  padding:.75rem 1.25rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
 }
 .brand{
-  display:flex;align-items:center;gap:.55rem;
-  color:var(--brand);font-weight:800;font-size:1.02rem;
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  color:var(--brand);
+  font-weight:800;
+  font-size:1.02rem;
 }
 .brand-mark{
-  width:36px;height:36px;border-radius:50%;
-  background:var(--brand);color:#fff;
-  display:grid;place-items:center;font-size:1.1rem;
+  width:36px;height:36px;
+  border-radius:50%;
+  background:var(--brand);
+  color:#fff;
+  display:grid;place-items:center;
+  font-size:1.1rem;
 }
 .brand-sub{
-  display:block;font-size:.66rem;font-weight:400;
-  color:var(--muted);line-height:1.3;
+  display:block;
+  font-size:.66rem;
+  font-weight:400;
+  color:var(--muted);
+  line-height:1.3;
 }
 
+/* دکمه همبرگر */
 .burger{
-  width:44px;height:44px;border-radius:10px;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  width:44px;height:44px;
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
   transition:background .2s;
 }
 .burger:hover{background:rgba(29,78,216,.12)}
 .burger span{
-  display:block;width:24px;height:3px;
-  background:var(--brand);border-radius:2px;
+  display:block;
+  width:24px;height:3px;
+  background:var(--brand);
+  border-radius:2px;
   transition:transform .3s,opacity .3s;
 }
 .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 
-/* ============ منوی کشویی ============ */
+/* ============ منوی کشویی (از راست) ============ */
 .side-menu{
-  position:fixed;top:0;right:0;
-  width:var(--menu-w);height:100vh;
+  position:fixed;
+  top:0;
+  right:0;
+  width:var(--menu-w);
+  height:100vh;
   background:var(--surface);
   border-left:1px solid var(--line);
   box-shadow:-6px 0 24px var(--lift);
@@ -91,53 +118,97 @@ body.night{
 .side-menu.open{transform:translateX(0)}
 
 .side-menu-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding-bottom:.9rem;margin-bottom:.8rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:.9rem;
+  margin-bottom:.8rem;
   border-bottom:1px solid var(--line);
-  font-weight:700;color:var(--brand);
+  font-weight:700;
+  color:var(--brand);
 }
 .menu-close{
-  width:34px;height:34px;border-radius:8px;font-size:1.05rem;
-  color:var(--muted);transition:background .2s;
+  width:34px;height:34px;
+  border-radius:8px;
+  font-size:1.05rem;
+  color:var(--muted);
+  transition:background .2s;
 }
 .menu-close:hover{background:rgba(29,78,216,.12);color:var(--brand)}
 
+/* آیتم‌های منو */
 .menu-list li{margin-bottom:4px}
 .menu-list a,
 .submenu-toggle{
-  display:flex;align-items:center;justify-content:space-between;
-  width:100%;padding:.7rem .8rem;font-size:.95rem;
-  color:#1a2233;background:transparent;border-radius:9px;
-  text-align:right;transition:background .2s,color .2s;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  padding:.7rem .8rem;
+  font-size:.95rem;
+  color:var(--text, #1a2233);
+  background:transparent;
+  border-radius:9px;
+  text-align:right;
+  transition:background .2s,color .2s;
 }
 body.night .menu-list a,
 body.night .submenu-toggle{color:#e6edf7}
+
 .menu-list a:hover,
-.submenu-toggle:hover{background:var(--brand);color:#fff}
-
-.submenu{
-  max-height:0;overflow:hidden;
-  transition:max-height .3s ease;
-  padding-right:1rem;margin-top:0;
+.submenu-toggle:hover{
+  background:var(--brand);
+  color:#fff;
 }
-.submenu.open{max-height:220px;margin-top:4px}
-.submenu a{font-size:.88rem;padding:.55rem .8rem;color:var(--muted)}
-.submenu a:hover{background:var(--brand);color:#fff}
-.arrow{display:inline-block;font-size:.7rem;transition:transform .3s}
-.submenu-toggle[aria-expanded="true"] .arrow{transform:rotate(180deg)}
 
+/* زیرمنو */
+.submenu{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .3s ease;
+  padding-right:1rem;
+  margin-top:0;
+}
+.submenu.open{
+  max-height:220px;
+  margin-top:4px;
+}
+.submenu a{
+  font-size:.88rem;
+  padding:.55rem .8rem;
+  color:var(--muted);
+}
+.submenu a:hover{
+  background:var(--brand);
+  color:#fff;
+}
+.arrow{
+  display:inline-block;
+  font-size:.7rem;
+  transition:transform .3s;
+}
+.submenu-toggle[aria-expanded="true"] .arrow{
+  transform:rotate(180deg);
+}
+
+/* لایه تاریک */
 .overlay{
-  position:fixed;inset:0;
+  position:fixed;
+  inset:0;
   background:rgba(8,15,30,.55);
-  opacity:0;visibility:hidden;
+  opacity:0;
+  visibility:hidden;
   transition:opacity .3s,visibility .3s;
   z-index:950;
 }
 .overlay.show{opacity:1;visibility:visible}
 
+/* دکمه تم (بالای هدر) */
 .theme{
-  width:38px;height:38px;border-radius:10px;
-  border:1px solid var(--line);background:var(--surface);
+  width:38px;height:38px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--surface);
   display:grid;place-items:center;
   transition:background .18s,color .18s,border-color .18s;
 }
@@ -146,7 +217,12 @@ body.night .submenu-toggle{color:#e6edf7}
 .theme .sun{display:none}
 body.night .theme .sun{display:block}
 body.night .theme .moon{display:none}
-.topbar-actions{display:flex;align-items:center;gap:.4rem}
+
+.topbar-actions{
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+}
 
 /* ============ فوتر ============ */
 .foot{
@@ -155,8 +231,10 @@ body.night .theme .moon{display:none}
   border-top:1px solid var(--line);
 }
 .foot-cols{
-  max-width:1180px;margin:0 auto;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  max-width:1180px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
   gap:1.5rem;
 }
 .foot-cols h4{color:var(--brand);font-size:.92rem;margin-bottom:.55rem}
@@ -164,9 +242,15 @@ body.night .theme .moon{display:none}
 .foot-cols p{display:block;color:var(--muted);font-size:.86rem;margin-bottom:.3rem}
 .foot-cols a:hover{color:var(--brand)}
 .foot-end{
-  max-width:1180px;margin:1.5rem auto 0;
-  padding-top:1rem;border-top:1px solid var(--line);
-  text-align:center;color:var(--muted);font-size:.8rem;
+  max-width:1180px;
+  margin:1.5rem auto 0;
+  padding-top:1rem;
+  border-top:1px solid var(--line);
+  text-align:center;
+  color:var(--muted);
+  font-size:.8rem;
 }
 
-@media (max-width:600px){:root{--menu-w:80%}}
+@media (max-width:600px){
+  :root{--menu-w:80%}
+}
