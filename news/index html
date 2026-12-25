@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اخبار | کانون موسیقی</title>
+
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+  <link rel="stylesheet" href="/common.css">
+
+  <style>
+    /* استایل اختصاصی صفحه اخبار */
+    .page-head{
+      padding:2.5rem 1.25rem 1rem;
+      text-align:center;
+    }
+    .page-head h1{
+      color:var(--brand);
+      font-size:1.9rem;
+      margin-bottom:.4rem;
+    }
+    .page-head p{color:var(--muted)}
+    .page-body{
+      max-width:1000px;margin:0 auto;
+      padding:1.5rem 1.25rem 3rem;
+    }
+    .news-item{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:1.3rem;
+      margin-bottom:1rem;
+      transition:box-shadow .2s;
+    }
+    .news-item:hover{box-shadow:var(--lift)}
+    .news-item h2{color:var(--brand);font-size:1.1rem;margin-bottom:.4rem}
+    .news-item .meta{font-size:.8rem;color:var(--muted);margin-bottom:.6rem}
+    .news-item p{color:var(--muted);font-size:.92rem}
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <div class="page-head">
+    <h1>اخبار</h1>
+    <p>آخرین رویدادها و اطلاعیه‌های کانون</p>
+  </div>
+
+  <main class="page-body">
+    <article class="news-item">
+      <h2>کارگاه گیتار آغاز شد</h2>
+      <div class="meta">۱۴۰۴/۰۹/۱۵</div>
+      <p>ثبت‌نام کارگاه مقدماتی گیتار برای دانشجویان علاقه‌مند آغاز شد...</p>
+    </article>
+    <article class="news-item">
+      <h2>اجرای زنده هفته دانشجو</h2>
+      <div class="meta">۱۴۰۴/۰۹/۱۰</div>
+      <p>گروه موسیقی کانون در مراسم هفته دانشجو به اجرای زنده می‌پردازد...</p>
+    </article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/header.js"></script>
+
+</body>
+</html>
