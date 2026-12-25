@@ -1,17 +1,18 @@
 /* =====================================================
    header.js — هدر، منوی کشویی، فوتر مشترک همه صفحات
-   فقط این فایل را ویرایش کن؛ تغییرات در همه صفحات اعمال می‌شود.
    ===================================================== */
 (function(){
   "use strict";
 
   var headerHTML =
     '<div class="overlay" id="overlay"></div>' +
+
     '<header class="topbar">' +
       '<div class="topbar-row">' +
         '<a href="/" class="brand">' +
           '<span class="brand-mark">♪</span>' +
-          '<span>کانون موسیقی' +
+          '<span>' +
+            'کانون موسیقی' +
             '<span class="brand-sub">دانشگاه علوم پزشکی اراک</span>' +
           '</span>' +
         '</a>' +
@@ -26,6 +27,7 @@
         '</div>' +
       '</div>' +
     '</header>' +
+
     '<nav class="side-menu" id="sideMenu" aria-hidden="true">' +
       '<div class="side-menu-head">' +
         '<span>منو</span>' +
@@ -101,6 +103,7 @@
     var subBtns    = document.querySelectorAll('.submenu-toggle');
     var themeBtn   = document.getElementById('themeBtn');
 
+    /* ---------- تم ---------- */
     var saved = localStorage.getItem('aums_theme_v3');
     if(saved === 'night') document.body.classList.add('night');
     else if(saved === 'day') document.body.classList.remove('night');
@@ -114,6 +117,7 @@
       });
     }
 
+    /* ---------- باز/بسته منو ---------- */
     function openMenu(){
       sideMenu.classList.add('open');
       overlay.classList.add('show');
@@ -142,6 +146,7 @@
       if(e.key === 'Escape') closeMenu();
     });
 
+    /* ---------- زیرمنو (اجراها) ---------- */
     subBtns.forEach(function(btn){
       btn.addEventListener('click', function(){
         var submenu = btn.nextElementSibling;
